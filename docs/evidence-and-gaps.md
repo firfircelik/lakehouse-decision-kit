@@ -33,10 +33,10 @@ These are public repos by the same author. They are cited as method and single-n
 | ID | Goal | Design | Status |
 |---|---|---|---|
 | D1 | Medallion pipeline capability per path | Path (5) x layer (3), with ingest, storage, catalog, engine, serving and governance per layer, plus Delta on non-Delta-native paths | Done at layer level from docs, 2026-12-09, see [../comparisons/D1-medallion.md](../comparisons/D1-medallion.md) |
-| D2 | Capacity and concurrency behavior when a night ETL overlaps BI queries | Path (5) x behavior (bursting, smoothing, throttling or queueing, autoscaling, workload isolation) = 25 cells | Not started. Fabric smoothing and throttling docs exist [S3]. Databricks autoscaling doc read 2026-12-09 [S56]. |
-| D3 | Governance policy coverage | Path (5) x access method (Spark, SQL, BI) x policy type (table grant, column mask, row filter, tag based) = 60 cells | Not started. Whether a policy is actually enforced is not verified, and will be written as a limit. |
-| D4 | Documented portability (optional) | Source path x target path (5 x 4 = 20 directed pairs) x object type (table data, table format, pipeline, access policy) = 80 cells | Not started. No run. Egress price is a parameter. |
-| O1 | Free trial smoke check (not a prerequisite) | One size (SF10), one format, one repetition | Only if it costs nothing. Fabric trial capacity is 60 days [S4]. Databricks trial credits are valid 14 days; the amount is not stated [S61]. AWS Free Tier gives up to 200 USD to new customers [S25], Google Cloud free trial is 90 days and 300 USD [S37]. These target new accounts, and whether they apply to an existing account is to verify. If a trial turns paid, it is not run. |
+| D2 | Capacity and concurrency behavior when a night ETL overlaps BI queries | Path (5) x behavior (bursting, smoothing, throttling or queueing, autoscaling, workload isolation) = 25 cells | Done from docs, 2026-12-09, see [../comparisons/D2-capacity.md](../comparisons/D2-capacity.md). On-prem node autoscaling and Databricks isolation still to verify. |
+| D3 | Governance policy coverage | Path (5) x access method (Spark, SQL, BI) x policy type (table grant, column mask, row filter, tag based) = 60 cells | Done from docs, 2026-12-09: 24 Yes, 10 Partial, 0 No, 26 TBD, see [../comparisons/D3-governance.md](../comparisons/D3-governance.md). Enforcement not tested, stated as a limit. |
+| D4 | Documented portability and exit | Per path, by object type (table data and format, catalog and policies, pipelines, egress and exit programs), instead of 80 pair cells | Done from docs, 2026-12-09, see [../comparisons/D4-portability.md](../comparisons/D4-portability.md). No run. Egress stays a parameter. |
+| O1 | Free trial smoke check (not a prerequisite) | One size (SF10), one format, one repetition | Protocol written, not run: [o1-trial-check.md](o1-trial-check.md). Only if it costs nothing. Fabric trial capacity is 60 days [S4]. Databricks trial credits are valid 14 days; the amount is not stated [S61]. AWS Free Tier gives up to 200 USD to new customers [S25], Google Cloud free trial is 90 days and 300 USD [S37]. These target new accounts, and whether they apply to an existing account is to verify. If a trial turns paid, it is not run. |
 
 ## Honest status
 
@@ -49,9 +49,19 @@ Existing repos measure single-node engine behavior. Multi-node Kubernetes, and t
 - 13 of 30 scores filled as documented capability (governance, lock-in, AI readiness). Cost, operations and performance stay TBD.
 - TCO calculator built and tested with fake inputs. No real prices or customer values are in the repo.
 
+## Phase 2b additions (2026-12-09)
+
+- D2, D3 and D4 written from documentation (S73 to S110 added).
+- Claims that changed or sharpened: Fabric OneLake RLS and CLS are enforced only on Delta and virtualized Iceberg tables, other table types are blocked, workspace Admin, Member and Contributor roles are not restricted, and third-party engines must be authorized (preview) or are blocked [S89], [S90]. Lake Formation fine-grained permissions are read-side, writers need full table access, Athena Spark and EMR on EKS are not supported, Redshift Spectrum has no native Delta support [S94]. BigQuery masking is enforced in the Storage Read API, subquery row policies are not [S95], [S33].
+- Closed from docs: vector search on Fabric (Eventhouse) [S101] and AWS (S3 Vectors) [S102]; agent access on AWS (Bedrock Knowledge Bases over Redshift or Glue and Lake Formation) [S103], [S104] and GCP (BigQuery MCP server, data agents) [S105], [S106]; Spark writing Delta on Google Cloud through the Delta Lake component [S107]; Lake Formation engine coverage [S94]. AI readiness scores for Fabric and AWS moved from 3 to 4.
+- Calculator: monthly growth projection (12, 24, 36 months), no default growth, with tests.
+- Static tool with parity tests against the calculator; workshop material; article drafts. None of it is deployed or published.
+
 ## Still open
 
-- Vector search on Fabric and AWS, agent access on AWS and GCP: not read.
-- Writing Delta from Spark on Google Cloud: not read.
-- Lake Formation coverage across all AWS engines: only the Glue 5.0 note read.
-- Whether trial offers apply to existing accounts: not checked.
+- Whether trial offers apply to existing accounts: not checked (O1 checks it on the day, if run).
+- Kubernetes node autoscaling for path A, Databricks workload isolation patterns (D2).
+- Azure general exit program on an official Microsoft page; export of Glue jobs, Redshift objects and BigQuery routines (D4).
+- BI access paths for governance (Power BI on Databricks, Looker, AWS Quick) and Spark-side policies on path A (D3).
+- Whether OneLake RLS and CLS filter native Iceberg tables written through the REST catalog (O1-B3).
+- Cost, operations and performance scores: need customer inputs or measurements.

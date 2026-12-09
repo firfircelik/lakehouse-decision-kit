@@ -2,11 +2,12 @@
 
 A decision framework for choosing a lakehouse platform for a specific customer, written from an architect's seat: which path fits, why, and under which conditions it would be the wrong one.
 
-**Status: phase 2a done (2026-12-09), work in progress.**
+**Status: phase 2b done (2026-12-09), work in progress.**
 
 - Phase 1: criteria, customer questions, TCO formulas, capability matrix, Iceberg check, reference diagrams.
 - Phase 2a: open items re-checked against the official docs, with two phase 1 claims corrected (see [comparisons/iceberg-support.md](comparisons/iceberg-support.md)). D1 now covers every layer of all five paths. Added a scoring rubric and 13 of 30 scores, all documented capability and none measured, plus a TCO calculator with tests.
-- Next (phase 2b): comparisons D2 to D4, the site tool, the workshop format, the first article.
+- Phase 2b: comparisons D2 (capacity), D3 (governance, 60 cells) and D4 (portability and exit); the remaining cheap "to verify" items closed from docs; a monthly data-growth mode in the calculator; an optional free-trial protocol (O1, not run); 2 hour workshop material; a client-side static tool with parity tests against the Python calculator (built, not deployed); first article drafts (unpublished).
+- Next: whatever the open items in [docs/evidence-and-gaps.md](docs/evidence-and-gaps.md) need, plus review of the drafts and the tool.
 
 Cells still marked TBD or "to verify" are left that way on purpose.
 
@@ -62,12 +63,19 @@ Customer-specific weights, scores and inputs stay private and are never committe
 | [docs/customer-questions.md](docs/customer-questions.md) | Discovery questions and the criteria they feed |
 | [docs/tco.md](docs/tco.md) | TCO formulas per path, inputs, price units |
 | [docs/scoring-rubric.md](docs/scoring-rubric.md) | What 1 to 5 means per criterion, with observable anchors |
-| [tco/calculator.py](tco/calculator.py) | Parametric TCO calculator with sensitivity mode, see [tco/README.md](tco/README.md) |
+| [tco/calculator.py](tco/calculator.py) | Parametric TCO calculator with sensitivity and monthly growth modes, see [tco/README.md](tco/README.md) |
 | [docs/evidence-and-gaps.md](docs/evidence-and-gaps.md) | What my own earlier benchmarks cover, and what nothing here measures |
 | [scoring/scorecard.csv](scoring/scorecard.csv) | 5 paths x 6 criteria; 13 documented-capability scores, 17 TBD |
 | [tco/parameters.yaml](tco/parameters.yaml) | Three hypothetical scenarios and price units with sources |
 | [comparisons/D1-medallion.md](comparisons/D1-medallion.md) | How each path builds Bronze, Silver and Gold, with documented trade-offs and failure modes |
 | [comparisons/iceberg-support.md](comparisons/iceberg-support.md) | Documented Iceberg support per path |
+| [comparisons/D2-capacity.md](comparisons/D2-capacity.md) | Bursting, smoothing, throttling or queueing, autoscaling and isolation per path |
+| [comparisons/D3-governance.md](comparisons/D3-governance.md) | Policy coverage: path x access method x policy type (60 cells) |
+| [comparisons/D4-portability.md](comparisons/D4-portability.md) | Formats, catalog and policy export, egress and exit programs, lock-in points |
+| [docs/o1-trial-check.md](docs/o1-trial-check.md) | Optional zero-cost trial check protocol (not run) |
+| [workshop/](workshop) | 2 hour workshop: agenda, facilitator guide, exercise sheet, slides outline |
+| [tool/](tool) | Client-side static tool: weights, vetoes, scorecard, TCO, sensitivity, growth (not deployed) |
+| [drafts/](drafts) | Unpublished article and LinkedIn drafts |
 | [comparisons/capability-matrix.md](comparisons/capability-matrix.md) | The sourced comparison matrix across all dimensions |
 | [architectures/](architectures) | Mermaid reference diagrams for the five paths (AWS and GCP are drafts) |
 | [sources.md](sources.md) | Every source, with the date it was read |
@@ -80,8 +88,11 @@ Python 3.9+ with PyYAML. Every number comes from your inputs file; there are no 
 pip install pyyaml pytest
 python3 tco/calculator.py tco/examples/example-inputs.yaml
 python3 tco/calculator.py tco/examples/example-inputs.yaml --sensitivity 20
+python3 tco/calculator.py tco/examples/example-inputs.yaml --growth
 python3 -m pytest -q tests
 ```
+
+`--growth` projects the yearly run-rate at months 12, 24 and 36 from `growth.monthly_growth_pct` and `growth.applies_to` in the inputs file (no default growth). The tests include a parity check that runs `tool/calc.js` in Node against the Python results; it is skipped if Node is not installed.
 
 The example file is made up and labelled "illustrative inputs, not real prices". Missing inputs stop the run with the exact key, or skip the path with `--skip-incomplete`. Details in [tco/README.md](tco/README.md).
 
@@ -99,8 +110,8 @@ A score backed only by V is shown separately in any report. Anything not yet che
 ## Delivery
 
 1. This repo (open, PRs welcome).
-2. Later: a small client-side tool at firatcelik.tech/decision-kit. It runs in the browser, stores no customer data, and reads prices from a dated, sourced input file.
-3. Later: a 2 hour customer workshop format that uses the same tool.
+2. A small client-side tool, built in [tool/](tool) and planned for firatcelik.tech/decision-kit. It runs in the browser, makes no network requests, stores no customer data, and takes all prices from your inputs. Not deployed yet.
+3. A 2 hour customer workshop format in [workshop/](workshop) that uses the same questions, scorecard and calculator.
 
 Productizing this beyond that is deliberately postponed.
 
