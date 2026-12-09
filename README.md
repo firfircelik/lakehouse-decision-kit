@@ -19,7 +19,7 @@ Lakehouse platform choice is decided less by engine speed and more by the custom
 
 Speed matters, but for many customers the real difference between these paths may show up in operational load and total cost. That is a hypothesis. The kit tests it with parametric, customer-specific TCO scenarios and with a sourced capability comparison. It does not need any paid platform run.
 
-**Live demo of the client-side tool (GitHub Pages):** https://firfircelik.github.io/lakehouse-decision-kit/
+**Demo link (GitHub Pages), not live yet:** https://firfircelik.github.io/lakehouse-decision-kit/ (goes live once the Pages workflow is pushed)
 
 Demo: illustrative, documentation-based, not advice. Example inputs are fake.
 
