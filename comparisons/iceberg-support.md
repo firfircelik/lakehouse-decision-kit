@@ -31,7 +31,9 @@ So "Iceberg works everywhere" holds for reading in most cases. Writing and gover
 
 ## Still to verify
 
+(Lake Formation engine coverage on Iceberg was closed in phase 2b: reads with fine-grained permissions on Athena SQL, Redshift Spectrum and Spark on EMR, writes need full table access [S94].)
+
+
 - Iceberg write behavior in practice on each path. Reason: no runs in this kit, documentation only.
-- Lake Formation fine-grained access on Iceberg across all AWS engines. Reason: only the Glue 5.0 note [S32] was read.
 
 Back to [README](../README.md). Sources: [../sources.md](../sources.md).
