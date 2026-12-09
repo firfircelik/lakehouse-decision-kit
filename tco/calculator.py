@@ -277,6 +277,57 @@ def sensitivity(inputs: dict, parameters: dict, pct: float, skip_incomplete: boo
     return {"pct": pct, "paths": out, "skipped": base["skipped"]}
 
 
+GROWTH_ITEMS = ("compute", "storage", "network")
+GROWTH_MONTHS = (12, 24, 36)
+
+
+def read_growth(inputs: dict) -> tuple[float, list[str]]:
+    """Read the growth block. Both keys are required; nothing is assumed."""
+    g = inputs.get("growth")
+    if not isinstance(g, dict):
+        raise InputError("missing 'growth' block with monthly_growth_pct and applies_to")
+    missing = [k for k in ("monthly_growth_pct", "applies_to") if g.get(k) is None]
+    if missing:
+        raise InputError("missing growth inputs: " + ", ".join(missing))
+    pct = g["monthly_growth_pct"]
+    if isinstance(pct, bool) or not isinstance(pct, (int, float)):
+        raise InputError(f"growth.monthly_growth_pct: expected a number, got {pct!r}")
+    if pct <= -100:
+        raise InputError("growth.monthly_growth_pct: must be greater than -100")
+    items = g["applies_to"]
+    if not isinstance(items, list) or not items:
+        raise InputError("growth.applies_to: expected a non-empty list")
+    bad = [i for i in items if i not in GROWTH_ITEMS]
+    if bad:
+        raise InputError(f"growth.applies_to: unknown items {bad}; allowed: {list(GROWTH_ITEMS)}")
+    return float(pct), list(items)
+
+
+def growth_projection(inputs: dict, parameters: dict, skip_incomplete: bool = False) -> dict:
+    """Project yearly run-rate at months 12, 24 and 36 with compound monthly growth.
+
+    Items listed in growth.applies_to grow by (1 + g)^m; other recurring items
+    stay flat. Also returns the undiscounted cumulative cost over each horizon,
+    summed month by month (monthly cost = yearly run-rate / 12), with migration
+    added once.
+    """
+    pct, grow_items = read_growth(inputs)
+    base = compute_all(inputs, parameters, skip_incomplete)
+    g = pct / 100
+    out = {}
+    for path_id, res in base["results"].items():
+        items = res["items_per_year"]
+        growing = sum(items[i] for i in grow_items)
+        flat = sum(v for k, v in items.items() if k not in grow_items and k != "migration_one_time")
+        run_rate = {m: flat + growing * (1 + g) ** m for m in GROWTH_MONTHS}
+        cumulative = {}
+        for horizon in GROWTH_MONTHS:
+            total = sum((flat + growing * (1 + g) ** m) / 12 for m in range(horizon))
+            cumulative[horizon] = total + items["migration_one_time"]
+        out[path_id] = {"run_rate_month_0": flat + growing, "run_rate": run_rate, "cumulative": cumulative}
+    return {"monthly_growth_pct": pct, "applies_to": grow_items, "paths": out, "skipped": base["skipped"]}
+
+
 def _fmt(v: float) -> str:
     return f"{v:,.2f}"
 
@@ -286,7 +337,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("inputs", type=Path, help="YAML file with your inputs (see tco/examples)")
     ap.add_argument("--parameters", type=Path, default=DEFAULT_PARAMETERS)
     ap.add_argument("--skip-incomplete", action="store_true", help="skip paths with missing inputs instead of failing")
-    ap.add_argument("--sensitivity", type=float, metavar="PCT", help="vary utilisation and ops FTE ratio by +/- PCT percent")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--sensitivity", type=float, metavar="PCT", help="vary utilisation and ops FTE ratio by +/- PCT percent")
+    mode.add_argument("--growth", action="store_true", help="project run-rate and cumulative cost at 12, 24 and 36 months using the growth block")
     args = ap.parse_args(argv)
     try:
         parameters = load_yaml(args.parameters)
@@ -296,7 +349,15 @@ def main(argv: list[str] | None = None) -> int:
         print("Example calculation, not a quote or a measurement.")
         if label:
             print(f"Inputs label: {label}")
-        if args.sensitivity is not None:
+        if args.growth:
+            res = growth_projection(inputs, parameters, args.skip_incomplete)
+            print(f"Growth: {res['monthly_growth_pct']}% per month on {', '.join(res['applies_to'])} ({currency}, undiscounted)")
+            for p, d in res["paths"].items():
+                print(f"  {p}: yearly run-rate now {_fmt(d['run_rate_month_0'])}")
+                for m in GROWTH_MONTHS:
+                    print(f"     month {m:>2}: run-rate {_fmt(d['run_rate'][m])}   cumulative {_fmt(d['cumulative'][m])}")
+            skipped = res["skipped"]
+        elif args.sensitivity is not None:
             res = sensitivity(inputs, parameters, args.sensitivity, args.skip_incomplete)
             print(f"Sensitivity: +/- {res['pct']}% ({currency}, discounted TCO)")
             for p, d in res["paths"].items():

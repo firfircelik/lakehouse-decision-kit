@@ -11,6 +11,11 @@ shared:
   discount_rate: 0.1
   horizon_years: 3
 
+# Made-up growth rate, only to exercise --growth.
+growth:
+  monthly_growth_pct: 2
+  applies_to: [compute, storage]
+
 paths:
   A:
     compute: {nodes: 3, hardware_cost_per_node: 300, hardware_lifetime_years: 3, kwh_per_node_per_year: 10, tariff_per_kwh: 1, colo_per_year: 20}

@@ -119,3 +119,56 @@ def test_cli_exit_codes(tmp_path, capsys):
     broken.write_text("shared: {}\npaths: {A: {}}\n")
     assert calculator.main([str(broken)]) == 2
     assert "missing shared inputs" in capsys.readouterr().err
+
+
+def test_growth_projection_hand_calculation(inputs, params):
+    out = calculator.growth_projection(inputs, params)
+    a = out["paths"]["A"]
+    # A: compute 350 + storage 20 grow at 2%/month; license 50, network 10, ops 500, support 0 flat
+    growing, flat = 370, 560
+    assert a["run_rate_month_0"] == pytest.approx(930)
+    for m in (12, 24, 36):
+        assert a["run_rate"][m] == pytest.approx(flat + growing * 1.02 ** m)
+    expected_12 = sum((flat + growing * 1.02 ** m) / 12 for m in range(12)) + 50
+    assert a["cumulative"][12] == pytest.approx(expected_12)
+
+
+def test_zero_growth_is_flat(inputs, params):
+    inputs["growth"]["monthly_growth_pct"] = 0
+    a = calculator.growth_projection(inputs, params)["paths"]["A"]
+    assert a["run_rate"][36] == pytest.approx(930)
+    assert a["cumulative"][36] == pytest.approx(930 * 3 + 50)
+
+
+def test_growth_requires_explicit_inputs(inputs, params):
+    for key in ("monthly_growth_pct", "applies_to"):
+        bad = copy.deepcopy(inputs)
+        del bad["growth"][key]
+        with pytest.raises(calculator.InputError, match=key):
+            calculator.growth_projection(bad, params)
+    bad = copy.deepcopy(inputs)
+    del bad["growth"]
+    with pytest.raises(calculator.InputError, match="growth"):
+        calculator.growth_projection(bad, params)
+
+
+def test_growth_rejects_bad_values(inputs, params):
+    bad = copy.deepcopy(inputs)
+    bad["growth"]["applies_to"] = ["operations"]
+    with pytest.raises(calculator.InputError, match="unknown items"):
+        calculator.growth_projection(bad, params)
+    bad["growth"]["applies_to"] = ["compute"]
+    bad["growth"]["monthly_growth_pct"] = "fast"
+    with pytest.raises(calculator.InputError, match="expected a number"):
+        calculator.growth_projection(bad, params)
+
+
+def test_tco_ignores_growth_block(inputs, params):
+    with_growth = calculator.compute_all(inputs, params)["results"]["A"]["tco"]
+    del inputs["growth"]
+    assert calculator.compute_all(inputs, params)["results"]["A"]["tco"] == pytest.approx(with_growth)
+
+
+def test_cli_growth_mode(capsys):
+    assert calculator.main([str(EXAMPLE), "--growth"]) == 0
+    assert "month 36" in capsys.readouterr().out
