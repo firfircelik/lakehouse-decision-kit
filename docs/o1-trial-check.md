@@ -18,6 +18,7 @@ Only claims that matter for the kit's thesis and are cheap to observe:
 |---|---|---|---|
 | O1-B1 | Fabric | An external Iceberg client can commit to a native Iceberg table through the OneLake Iceberg REST endpoint, and cannot commit to the virtual Iceberg metadata of a Delta table | [S45] |
 | O1-B2 | Fabric | A CLS rule makes `select *` fail on the SQL analytics endpoint and return only allowed columns in Spark | [S90] |
+| O1-B3 | Fabric | An RLS rule on a native Iceberg table written through the OneLake REST catalog filters rows (treated as virtualized Iceberg) rather than blocking the table | [S90], [S40] |
 | O1-C1 | Databricks | A managed Iceberg table is writable from an external Iceberg client; a table with a row filter is not reachable through the Iceberg REST catalog | [S42], [S72] |
 | O1-D1 | AWS | Athena reads a Delta table registered in Glue and rejects writes | [S49] |
 | O1-D2 | AWS | A Lake Formation column restriction is applied to an Athena SQL read | [S94] |
