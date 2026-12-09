@@ -14,6 +14,8 @@ C_t = C_compute + C_storage + C_license_or_capacity + C_network + C_operations +
 
 The same line items are used for every path. Inputs come from the customer or from an official list price, with date and link. No price is fixed in this document. The calculator reads prices from a dated input file ([../tco/parameters.yaml](../tco/parameters.yaml)). Consumption quantities (CU-hours, DBU, node count) are customer input or parameters, not measurements.
 
+The calculator in [../tco/calculator.py](../tco/calculator.py) implements these formulas. Migration is counted once in year 1, recurring costs are constant per year, and growth is not modelled yet.
+
 The output should never be one figure: for each input, a range, and a sensitivity table that shows which input moves the total most.
 
 ## Line items per path (A, B, C)

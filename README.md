@@ -2,7 +2,13 @@
 
 A decision framework for choosing a lakehouse platform for a specific customer, written from an architect's seat: which path fits, why, and under which conditions it would be the wrong one.
 
-**Status: phase 1, work in progress.** Criteria, scorecard skeleton, customer questions, TCO formulas, the first two comparisons and reference diagrams are here. Most scores and several comparison cells are still TBD, and they are marked that way on purpose.
+**Status: phase 2a done (2026-12-09), work in progress.**
+
+- Phase 1: criteria, customer questions, TCO formulas, capability matrix, Iceberg check, reference diagrams.
+- Phase 2a: open items re-checked against the official docs, with two phase 1 claims corrected (see [comparisons/iceberg-support.md](comparisons/iceberg-support.md)). D1 now covers every layer of all five paths. Added a scoring rubric and 13 of 30 scores, all documented capability and none measured, plus a TCO calculator with tests.
+- Next (phase 2b): comparisons D2 to D4, the site tool, the workshop format, the first article.
+
+Cells still marked TBD or "to verify" are left that way on purpose.
 
 Author: Firat Celik, https://firatcelik.tech
 
@@ -55,14 +61,29 @@ Customer-specific weights, scores and inputs stay private and are never committe
 | [docs/criteria.md](docs/criteria.md) | Criteria, proposed weights, veto criteria, scoring method |
 | [docs/customer-questions.md](docs/customer-questions.md) | Discovery questions and the criteria they feed |
 | [docs/tco.md](docs/tco.md) | TCO formulas per path, inputs, price units |
+| [docs/scoring-rubric.md](docs/scoring-rubric.md) | What 1 to 5 means per criterion, with observable anchors |
+| [tco/calculator.py](tco/calculator.py) | Parametric TCO calculator with sensitivity mode, see [tco/README.md](tco/README.md) |
 | [docs/evidence-and-gaps.md](docs/evidence-and-gaps.md) | What my own earlier benchmarks cover, and what nothing here measures |
-| [scoring/scorecard.csv](scoring/scorecard.csv) | 5 paths x 6 criteria, scores TBD |
+| [scoring/scorecard.csv](scoring/scorecard.csv) | 5 paths x 6 criteria; 13 documented-capability scores, 17 TBD |
 | [tco/parameters.yaml](tco/parameters.yaml) | Three hypothetical scenarios and price units with sources |
-| [comparisons/D1-medallion.md](comparisons/D1-medallion.md) | Bronze/Silver/Gold support per path and format (documented capability) |
+| [comparisons/D1-medallion.md](comparisons/D1-medallion.md) | How each path builds Bronze, Silver and Gold, with documented trade-offs and failure modes |
 | [comparisons/iceberg-support.md](comparisons/iceberg-support.md) | Documented Iceberg support per path |
 | [comparisons/capability-matrix.md](comparisons/capability-matrix.md) | The sourced comparison matrix across all dimensions |
 | [architectures/](architectures) | Mermaid reference diagrams for the five paths (AWS and GCP are drafts) |
 | [sources.md](sources.md) | Every source, with the date it was read |
+
+## TCO calculator
+
+Python 3.9+ with PyYAML. Every number comes from your inputs file; there are no defaults.
+
+```
+pip install pyyaml pytest
+python3 tco/calculator.py tco/examples/example-inputs.yaml
+python3 tco/calculator.py tco/examples/example-inputs.yaml --sensitivity 20
+python3 -m pytest -q tests
+```
+
+The example file is made up and labelled "illustrative inputs, not real prices". Missing inputs stop the run with the exact key, or skip the path with `--skip-incomplete`. Details in [tco/README.md](tco/README.md).
 
 ## Evidence labels
 
@@ -86,9 +107,9 @@ Productizing this beyond that is deliberately postponed.
 ## Disclaimer
 
 - Everything here is example calculation and documented capability. It is not a quote, an offer or a measurement.
-- No paid platform was run for this kit. Fabric, Databricks, AWS and GCP runtime performance is not measured.
+- No paid platform was run for this kit. Fabric, Databricks, AWS and GCP runtime performance is not measured. Scores are documented capability, not measurements.
 - This is personal open-source work. It contains no customer names and no customer data.
-- All sources were read on 2026-12-09. Vendor pages change, so check the source before relying on a claim.
+- All sources were read on 2026-12-09 (key pages re-read in full in phase 2a). Vendor pages change, so check the source before relying on a claim.
 
 ## License
 

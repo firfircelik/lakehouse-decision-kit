@@ -18,7 +18,7 @@ These are public repos by the same author. They are cited as method and single-n
 |---|---|---|
 | Single node engine speed, correctness, memory cap | engine-bench, pyspark-engine-swap-bench | Covered (single node, limited n) |
 | Object store latency effect | pyspark-engine-swap-bench | Partly (MinIO and toxiproxy, not real S3) |
-| Delta and Iceberg support differences | pyspark-engine-swap-bench | Partly (jar compatibility, no platform comparison) |
+| Delta and Iceberg support differences | pyspark-engine-swap-bench | Partly (jar compatibility). Documented per path in iceberg-support.md and D1 (phase 2a) |
 | Cost table | pyspark-engine-swap-bench | Partly (list price multiplier, platform runtimes not measured) |
 | Experiment method template | vector-api-bench, polars-pi-limits-bench | Covered |
 | Multi-node Spark and Trino on Kubernetes | None | None. No run planned, documented capability comparison (D2) |
@@ -32,12 +32,26 @@ These are public repos by the same author. They are cited as method and single-n
 
 | ID | Goal | Design | Status |
 |---|---|---|---|
-| D1 | Medallion pipeline capability per path | Path (5) x layer (3) x format (2) = 30 cells | Skeleton, see [../comparisons/D1-medallion.md](../comparisons/D1-medallion.md) |
-| D2 | Capacity and concurrency behavior when a night ETL overlaps BI queries | Path (5) x behavior (bursting, smoothing, throttling or queueing, autoscaling, workload isolation) = 25 cells | Not started. Fabric smoothing and throttling docs exist [S3]. The Databricks autoscaling doc is to verify. |
+| D1 | Medallion pipeline capability per path | Path (5) x layer (3), with ingest, storage, catalog, engine, serving and governance per layer, plus Delta on non-Delta-native paths | Done at layer level from docs, 2026-12-09, see [../comparisons/D1-medallion.md](../comparisons/D1-medallion.md) |
+| D2 | Capacity and concurrency behavior when a night ETL overlaps BI queries | Path (5) x behavior (bursting, smoothing, throttling or queueing, autoscaling, workload isolation) = 25 cells | Not started. Fabric smoothing and throttling docs exist [S3]. Databricks autoscaling doc read 2026-12-09 [S56]. |
 | D3 | Governance policy coverage | Path (5) x access method (Spark, SQL, BI) x policy type (table grant, column mask, row filter, tag based) = 60 cells | Not started. Whether a policy is actually enforced is not verified, and will be written as a limit. |
 | D4 | Documented portability (optional) | Source path x target path (5 x 4 = 20 directed pairs) x object type (table data, table format, pipeline, access policy) = 80 cells | Not started. No run. Egress price is a parameter. |
-| O1 | Free trial smoke check (not a prerequisite) | One size (SF10), one format, one repetition | Only if it costs nothing. Fabric trial capacity is 60 days [S4]. Databricks trial credit amount and terms are unverified. AWS Free Tier gives up to 200 USD to new customers [S25], Google Cloud free trial is 90 days and 300 USD [S37]. These target new accounts, and whether they apply to an existing account is to verify. If a trial turns paid, it is not run. |
+| O1 | Free trial smoke check (not a prerequisite) | One size (SF10), one format, one repetition | Only if it costs nothing. Fabric trial capacity is 60 days [S4]. Databricks trial credits are valid 14 days; the amount is not stated [S61]. AWS Free Tier gives up to 200 USD to new customers [S25], Google Cloud free trial is 90 days and 300 USD [S37]. These target new accounts, and whether they apply to an existing account is to verify. If a trial turns paid, it is not run. |
 
 ## Honest status
 
 Existing repos measure single-node engine behavior. Multi-node Kubernetes, and the Fabric, Databricks, AWS and GCP runtimes, capacity behavior and governance enforcement are not measured. Document-based comparison does not show behavior under real load.
+
+## Phase 2a additions (2026-12-09)
+
+- Open items re-checked against official docs (S46 to S72 added). Two phase 1 claims were corrected: Fabric does write native Iceberg through its catalog, and the GCP read-only statement applies to BigQuery-created Iceberg managed tables, not to all catalog tables.
+- New documented limit: on Databricks, tables with row filters or column masks are closed to the Iceberg REST catalog except cross-engine ABAC reads [S72].
+- 13 of 30 scores filled as documented capability (governance, lock-in, AI readiness). Cost, operations and performance stay TBD.
+- TCO calculator built and tested with fake inputs. No real prices or customer values are in the repo.
+
+## Still open
+
+- Vector search on Fabric and AWS, agent access on AWS and GCP: not read.
+- Writing Delta from Spark on Google Cloud: not read.
+- Lake Formation coverage across all AWS engines: only the Glue 5.0 note read.
+- Whether trial offers apply to existing accounts: not checked.

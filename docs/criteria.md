@@ -41,4 +41,4 @@ S_path = sum over criteria of ( w_i * s_i,path ),   with sum of w_i = 100
 
 - Document-based comparison does not show how a platform behaves under real load. Fabric, Databricks, AWS and GCP runtimes, capacity behavior and governance enforcement are not measured here.
 - Because of that, performance scores get evidence tag K or V, never O. My own measurements exist only for single-node open source engines (see [evidence-and-gaps.md](evidence-and-gaps.md)).
-- Rubrics per cell are not written yet. They are a phase 2 item.
+- The rubric with 1 to 5 anchors is in [scoring-rubric.md](scoring-rubric.md).
