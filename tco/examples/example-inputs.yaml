@@ -1,0 +1,59 @@
+# ILLUSTRATIVE INPUTS, NOT REAL PRICES.
+# Every number in this file is made up to exercise the calculator and its
+# tests. None of them is a vendor price, a customer value or a measurement.
+# Do not quote results computed from this file.
+label: "illustrative inputs, not real prices"
+currency: "XXX (fake unit)"
+scenario: small
+
+shared:
+  loaded_fte_cost_per_year: 1000
+  discount_rate: 0.1
+  horizon_years: 3
+
+paths:
+  A:
+    compute: {nodes: 3, hardware_cost_per_node: 300, hardware_lifetime_years: 3, kwh_per_node_per_year: 10, tariff_per_kwh: 1, colo_per_year: 20}
+    storage: {tb_raw: 10, encoding_factor: 3, disk_cost_per_tb: 2, disk_lifetime_years: 3}
+    license: {support_contract_per_year: 50}
+    network: {egress_gb_per_year: 100, price_per_egress_gb: 0.1}
+    operations: {fte_ratio: 0.5}
+    support: {support_per_year: 0}
+    migration: {migration_hours: 10, cost_per_migration_hour: 5}
+  B:
+    compute: {capacity_cu: 2, hours_per_year: 100, price_per_cu_hour: 1}
+    storage: {gb: 100, price_per_gb_month: 0.1}
+    license: {pro_or_ppu_users: 5, price_per_user_per_year: 10}
+    network: {egress_gb_per_year: 100, price_per_egress_gb: 0.1}
+    operations: {fte_ratio: 0.2}
+    support: {support_per_year: 10}
+    migration: {migration_hours: 10, cost_per_migration_hour: 5}
+  C:
+    compute:
+      workloads:
+        - {name: etl, dbu_per_hour: 2, hours_per_year: 100, price_per_dbu: 1}
+        - {name: sql, dbu_per_hour: 1, hours_per_year: 50, price_per_dbu: 2}
+      vm_hours_per_year: 100
+      price_per_vm_hour: 1
+    storage: {gb: 100, price_per_gb_month: 0.1}
+    license: {commit_discount_per_year: 10}
+    network: {egress_gb_per_year: 100, price_per_egress_gb: 0.1}
+    operations: {fte_ratio: 0.2}
+    support: {support_per_year: 10}
+    migration: {migration_hours: 10, cost_per_migration_hour: 5}
+  D:
+    compute: {emr_hours_per_year: 100, price_emr_per_hour: 1, price_ec2_per_hour: 1, athena_tb_scanned_per_year: 10, price_per_tb_scanned: 2, redshift_rpu_hours_per_year: 10, price_per_rpu_hour: 1}
+    storage: {gb: 100, price_per_gb_month: 0.1, other_storage_items_per_year: 5}
+    license: {commit_discount_per_year: 0}
+    network: {egress_gb_per_year: 100, price_per_egress_gb: 0.1}
+    operations: {fte_ratio: 0.3}
+    support: {support_per_year: 10}
+    migration: {migration_hours: 10, cost_per_migration_hour: 5}
+  E:
+    compute: {bq_tib_processed_per_year: 10, price_per_tib: 2, bq_slot_hours_per_year: 0, price_per_slot_hour: 0, spark_dcu_hours_per_year: 100, price_per_dcu_hour: 1}
+    storage: {gb: 100, price_per_gb_month: 0.1, other_storage_items_per_year: 0}
+    license: {commit_discount_per_year: 0}
+    network: {egress_gb_per_year: 100, price_per_egress_gb: 0.1}
+    operations: {fte_ratio: 0.3}
+    support: {support_per_year: 10}
+    migration: {migration_hours: 10, cost_per_migration_hour: 5}
