@@ -118,7 +118,7 @@ Trade-offs and failure modes from the docs:
 |---|---|---|
 | A | Delta Lake is Apache-2.0 [S12]; engine support depends on the components picked | [S12] |
 | D | Athena: read only. Glue ETL: read and write. EMR 6.9.0 and later | [S49], [S50], [S51] |
-| E | BigQuery: Delta Lake as BigLake external tables with RLS, CLS and masking; no V2 checkpoints, no CDC, no schema change from BigQuery | [S52] |
+| E | BigQuery: Delta Lake as BigLake external tables with RLS, CLS and masking; no V2 checkpoints, no CDC, no schema change from BigQuery. Spark reads and writes Delta through the optional Delta Lake component, which does not support Hive | [S52], [S107] |
 
 ## Limits
 
