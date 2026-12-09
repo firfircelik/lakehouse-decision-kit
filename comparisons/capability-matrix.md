@@ -1,6 +1,6 @@
 # Capability matrix
 
-Cells contain only sourced facts. Source codes like [S5] point to [../sources.md](../sources.md). Cells that say "to verify" or "to measure" are open on purpose and have not been filled in. All sources were read on 2026-12-09. This is documented capability, not measurement.
+Cells contain only sourced facts. Source codes like [S5] point to [../sources.md](../sources.md). Cells that say "to verify" or "to measure" are open on purpose and have not been filled in. All sources were read on 2026-12-09; cells touched in phase 2a were re-read in full that day. This is documented capability, not measurement.
 
 Paths: **A** on-prem K8s open source, **B** Microsoft Fabric, **C** Databricks (multi-cloud), **D** AWS native, **E** GCP native.
 
@@ -20,7 +20,7 @@ Paths: **A** on-prem K8s open source, **B** Microsoft Fabric, **C** Databricks (
 |---|---|
 | A | Primary reference: Ceph on Kubernetes with Rook, S3 compatible RGW. The Rook object store exposes the S3 API, and the recommended local setup needs at least 3 OSDs on different nodes [S38]. Light alternative for small setups: SeaweedFS [S41]. MinIO OSS is archived and no longer maintained [S10]. MinIO's commercial product AIStor exists: the Free tier is single node and free, Enterprise Lite and Enterprise are subscriptions under a commercial license [S39]. |
 | B | OneLake, built on ADLS. Tables are Delta Parquet or Iceberg. ZRS or LRS depending on region, 7 days of file-level soft delete [S2]. GB price is on the Azure page [S16]. |
-| C | Storage is listed as a separate item under Platform on the price page [S5]. Whether data sits in the customer's account or in managed storage: to verify. |
+| C | Managed table data is stored in a managed storage location set on the metastore, catalog or schema; catalog and schema locations must sit inside an external location, which is cloud storage the customer registers [S54, S55]. Serverless workspaces use Databricks default storage, a fully managed object storage in the Databricks account, for the default catalog, and can create further catalogs in default storage or in the customer's own cloud storage [S53]. In both workspace types, default storage also holds control plane metadata, derived data, models and other artifacts [S53]. Storage is a separate item on the price page [S5]. |
 | D | S3 general purpose bucket or S3 Tables (managed Iceberg). S3 Tables compaction is on by default, snapshot management exists. Compaction adds a charge [S27]. |
 | E | Cloud Storage. BigLake Iceberg tables stay in the customer's own bucket and BigQuery manages them [S28]. Modifying files outside BigQuery can cause data loss, there is a documentation warning [S28]. |
 
@@ -29,10 +29,10 @@ Paths: **A** on-prem K8s open source, **B** Microsoft Fabric, **C** Databricks (
 | Path | Table format |
 |---|---|
 | A | Primary table format: Iceberg (decision 2026-12-09). Reasoning: multi-engine neutrality across the five paths and fit with the exit cost thesis. Delta stays as the comparison on the Databricks and Fabric side. Trino supports Iceberg v1 and v2, v3 is experimental [S9]. Catalogs: HMS, Glue, JDBC, REST, Nessie [S9]. |
-| B | OneLake supports both Delta and Iceberg, and metadata virtualization makes one visible to the other's readers [S2, S40]. The virtual Iceberg metadata generated for Delta gives read compatibility and does not support Iceberg catalog commits [S45]. |
+| B | OneLake supports both Delta and Iceberg, and metadata virtualization makes one visible to the other's readers [S2, S40]. Native Iceberg tables can be written through the OneLake Iceberg REST Catalog endpoint. The virtual Iceberg metadata generated for Delta gives read compatibility only and does not support Iceberg catalog commits; shortcuts cannot be committed either [S45]. Fabric standardizes on Delta and every Fabric engine writes Delta by default [S47]. |
 | C | Unity Catalog implements the Iceberg REST Catalog API. External Iceberg clients can read and write managed Iceberg tables. Foreign Iceberg tables and Delta tables with Iceberg reads enabled are read-only for them [S42]. |
-| D | Iceberg focused. Redshift can read and write its own managed Iceberg tables or S3 Tables through the Glue Data Catalog [S29]. EMR 7.5 and later supports S3 Tables [S30]. The Glue Iceberg REST endpoint exposes Iceberg tables on S3 and S3 Tables to external Iceberg clients [S43]. Delta support: to verify. |
-| E | BigLake Iceberg tables use the open Iceberg format, and BigLake metastore acts as the unified runtime metastore [S28]. The lakehouse runtime catalog Iceberg REST endpoint supports Iceberg V2 (GA) and V3 (preview). Managed tables through this endpoint do not support row and column level security [S44]. Delta support: to verify. |
+| D | Iceberg focused. Redshift can read and write its own managed Iceberg tables or S3 Tables through the Glue Data Catalog [S29]. EMR 7.5 and later supports S3 Tables [S30]. The Glue Iceberg REST endpoint exposes Iceberg tables on S3 and S3 Tables to external Iceberg clients [S43]. Delta: Athena reads Delta Lake tables registered in Glue, engine v3 only, read only, no time travel [S49]. Glue ETL reads and writes Delta (Glue 5.1 ships Delta 3.3.2) [S50]. EMR 6.9.0 and later supports Delta; emr-7.14.0 ships Delta 3.3.2-amzn-3 [S51]. |
+| E | BigLake Iceberg tables use the open Iceberg format, and BigLake metastore acts as the unified runtime metastore [S28]. The lakehouse runtime catalog Iceberg REST endpoint supports Iceberg V2 (GA) and V3 (preview). Managed tables through this endpoint do not support row and column level security [S44]. Delta: BigQuery queries Delta Lake on Cloud Storage as BigLake external tables, with row and column level security and dynamic masking; limits include no Delta V2 checkpoints, no CDC, no schema changes from BigQuery, no materialized views and no Read API [S52]. Writing Delta from Spark on Google Cloud: to verify (not read). |
 
 ## Governance and security
 
@@ -40,7 +40,7 @@ Paths: **A** on-prem K8s open source, **B** Microsoft Fabric, **C** Databricks (
 |---|---|
 | A | Catalog and policy engine are your choice. Unity Catalog OSS is Apache-2.0 [S14]. Consistency of row and column policies across engines is compared as documented capability (D3, not done yet). |
 | B | OneLake security roles at folder, table, row and column level. The same rule applies in SQL, Spark and Power BI. Sensitivity labels and DLP exist [S2]. |
-| C | Unity Catalog: central access control, audit, lineage, discovery [S6]. Cost attribution with tags [S7]. |
+| C | Unity Catalog: central access control, audit, lineage, discovery [S6]. Cost attribution with tags [S7]. Row filters and column masks, table level or through ABAC policies on governed tags; tables with them cannot be reached through the Iceberg REST catalog except reads via cross-engine ABAC, and time travel and clones are restricted [S72]. |
 | D | Lake Formation data filters give column, row and cell level security. Filters apply to read operations only [S31]. Glue 5.0 and later Lake Formation fine-grained access supports only Hive and Iceberg tables [S32]. |
 | E | BigQuery row level access policies [S33] and column level access control with policy tags, optional dynamic masking [S34]. Knowledge Catalog (formerly Dataplex Universal Catalog) lineage [S35]. |
 
@@ -50,7 +50,7 @@ Paths: **A** on-prem K8s open source, **B** Microsoft Fabric, **C** Databricks (
 |---|---|
 | A | Spark runs on Kubernetes [S8]. Cluster, object store, catalog, upgrades and monitoring are the team's job. FTE needed: customer input, to measure. |
 | B | Capacity management: bursting, smoothing and throttling at capacity level [S3]. Smoothing does not apply to Spark under optional billing [S3]. |
-| C | Account, workspace and Unity Catalog administration [S6]. Classic and serverless compute types exist [S6]. Serverless usage policy tag is in preview [S7]. |
+| C | Account, workspace and Unity Catalog administration [S6]. Classic and serverless compute types exist [S6]. Serverless usage policy tag is in preview [S7]. Compute autoscales between a min and max worker count; optimized autoscaling on Premium and above, standard autoscaling on the standard plan; not available for spark-submit jobs; limited scale-down for Structured Streaming; Spark Dynamic Allocation must not be enabled alongside it [S56]. |
 | D | Several services (S3, Glue, Athena, EMR, Redshift, Lake Formation) are managed together. EMR Serverless reduces cluster management [S18]. FTE needed: customer input, parameter. |
 | E | BigQuery is serverless [S22]. Serverless for Apache Spark is per job, not per cluster [S24]. FTE needed: customer input, parameter. |
 
@@ -79,10 +79,10 @@ Paths: **A** on-prem K8s open source, **B** Microsoft Fabric, **C** Databricks (
 | Path | AI readiness |
 |---|---|
 | A | Vector search and agent access components are the customer's choice. My vector-api-bench gives part of the method. To measure. |
-| B | Copilot, Data agent and AI functions are not supported on the Fabric trial capacity [S4]. Coverage on paid capacity: to verify. |
-| C | The price page lists products such as Model Serving, Agent Bricks and AI Functions [S5]. Coverage and cost: to measure. |
-| D | To verify. |
-| E | A BigQuery ML price item exists [S22]. Coverage and agent access: to verify. |
+| B | Copilot, Data agent and AI functions are not supported on the Fabric trial capacity [S4]. Copilot is enabled by default on paid capacities F2 or higher (or a P SKU); data sent to Azure OpenAI can be processed outside the capacity's region, and outside the US or EU data boundary Copilot is off unless an admin enables it [S48]. Vector search in Fabric: to verify (not read). |
+| C | The price page lists products such as Model Serving, Agent Bricks and AI Functions [S5]. Databricks AI Search (formerly Vector Search) is built in, integrated with platform governance, and builds indexes from Delta tables and other Unity Catalog sources [S60]. Cost: parameter. |
+| D | Redshift ML trains models in Amazon SageMaker AI from data in Redshift and uses them in SQL [S63]. Vector search and agent access on the AWS native path: to verify (not read). |
+| E | A BigQuery ML price item exists [S22]. BigQuery supports embeddings, vector indexes and vector search; AI indexes are in preview [S66]. Agent access: to verify (not read). |
 
 ## Microsoft licensing and BI
 
@@ -90,9 +90,9 @@ Paths: **A** on-prem K8s open source, **B** Microsoft Fabric, **C** Databricks (
 |---|---|
 | A | Power BI is licensed separately. BI connectivity through Trino: to measure. |
 | B | On F64 and above, free users can view Power BI content. Below F64, viewing needs Pro or PPU [S1]. |
-| C | Additional license need for a Power BI connection: to verify. |
-| D | QuickSight or another BI tool: to verify. |
-| E | Looker or another BI tool: to verify. Looker Core is listed in Knowledge Catalog lineage integrations [S36]. |
+| C | Power BI Desktop connects to Databricks clusters and SQL warehouses, including through Partner Connect, and datasets can be published from Databricks [S59]. Power BI's own licensing still applies; that page mentions no extra Databricks-side license [S59]. |
+| D | AWS Quick (QuickSight user guide) creates datasets from Athena and Athena Federated Query [S64]. |
+| E | Looker documents a Google BigQuery connection [S67]. Looker Core is listed in Knowledge Catalog lineage integrations [S36]. |
 
 ## Trial and entry
 
@@ -100,7 +100,7 @@ Paths: **A** on-prem K8s open source, **B** Microsoft Fabric, **C** Databricks (
 |---|---|
 | A | Hardware or VMs needed. No ready multi-node environment on my side. |
 | B | 60 day trial, F4 or F64, 1 TB OneLake [S4]. After the trial ends, content stays in OneLake for 14 days [S4]. |
-| C | The price page has a free trial link [S5]. Credit amount and duration: to verify. |
+| C | Free trial credits are valid for 14 days; the trial page does not state the credit amount [S61]. A trial through AWS Marketplace gives a serverless workspace [S61]. |
 | D | AWS Free Tier: up to 200 USD credit for new customers [S25]. |
 | E | Google Cloud free trial: 90 days, 300 USD credit, for new customers [S37]. |
 

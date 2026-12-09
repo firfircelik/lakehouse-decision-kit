@@ -1,10 +1,10 @@
 # C: Databricks (Azure, AWS or Google Cloud)
 
-Sketch. Components named here (Unity Catalog, Jobs, SQL warehouse) come from the plan and are to be verified against documentation in D1. Sources: [S5], [S6], [S42].
+Sketch. Service names verified on 2026-12-09: Lakeflow Jobs for orchestration [S57], SQL warehouse as the query compute for BI [S58], Unity Catalog for governance [S6]. Sources: [S5], [S6], [S42], [S57], [S58], [S62].
 
 ```mermaid
 flowchart LR
-  src[Sources] --> jobs[Jobs]
+  src[Sources] --> jobs[Lakeflow Jobs]
   jobs --> b[Bronze]
   b --> s[Silver]
   s --> g[Gold]

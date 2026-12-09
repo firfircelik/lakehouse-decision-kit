@@ -1,6 +1,6 @@
 # Sources
 
-All sources were read on 2026-12-09. Vendor pages change, so check the page before relying on a claim.
+All sources were read on 2026-12-09. S1 to S45 were collected in phase 1. In phase 2a (also 2026-12-09) the pages behind the key claims were re-read in full, and S46 to S72 were added. Vendor pages change, so check the page before relying on a claim.
 
 | Code | Title | Site | Link |
 |---|---|---|---|
@@ -49,6 +49,35 @@ All sources were read on 2026-12-09. Vendor pages change, so check the page befo
 | S43 | AWS Glue Iceberg REST endpoint | docs.aws.amazon.com | https://docs.aws.amazon.com/glue/latest/dg/connect-glu-iceberg-rest.html |
 | S44 | Google Cloud Lakehouse Iceberg REST catalog | docs.cloud.google.com | https://docs.cloud.google.com/lakehouse/docs/lakehouse-iceberg-rest-catalog |
 | S45 | OneLake Iceberg metadata API | learn.microsoft.com | https://learn.microsoft.com/en-us/fabric/onelake/table-apis/iceberg-table-apis-overview |
+| S46 | Fabric Direct Lake overview | learn.microsoft.com | https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview |
+| S47 | Fabric medallion architecture with OneLake | learn.microsoft.com | https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture |
+| S48 | Copilot in Fabric overview | learn.microsoft.com | https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-fabric-overview |
+| S49 | Athena: query Delta Lake tables | docs.aws.amazon.com | https://docs.aws.amazon.com/athena/latest/ug/delta-lake-tables.html |
+| S50 | AWS Glue: Delta Lake framework | docs.aws.amazon.com | https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-format-delta-lake.html |
+| S51 | Amazon EMR: Delta Lake | docs.aws.amazon.com | https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-delta.html |
+| S52 | BigQuery: BigLake external tables for Delta Lake | cloud.google.com | https://cloud.google.com/bigquery/docs/create-delta-lake-table |
+| S53 | Databricks default storage | docs.databricks.com | https://docs.databricks.com/aws/en/storage/default-storage |
+| S54 | Databricks: managed storage location in Unity Catalog | docs.databricks.com | https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/managed-storage |
+| S55 | Databricks: Unity Catalog managed tables | docs.databricks.com | https://docs.databricks.com/aws/en/tables/managed |
+| S56 | Databricks compute configuration (autoscaling) | docs.databricks.com | https://docs.databricks.com/aws/en/compute/configure |
+| S57 | Databricks Lakeflow Jobs | docs.databricks.com | https://docs.databricks.com/aws/en/jobs/ |
+| S58 | Databricks SQL warehouses | docs.databricks.com | https://docs.databricks.com/aws/en/compute/sql-warehouse/ |
+| S59 | Databricks: connect Power BI | docs.databricks.com | https://docs.databricks.com/aws/en/partners/bi/power-bi |
+| S60 | Databricks AI Search (formerly Vector Search) | docs.databricks.com | https://docs.databricks.com/aws/en/vector-search/vector-search |
+| S61 | Databricks free trial | docs.databricks.com | https://docs.databricks.com/aws/en/getting-started/free-trial |
+| S62 | Databricks medallion architecture | docs.databricks.com | https://docs.databricks.com/aws/en/lakehouse/medallion |
+| S63 | Amazon Redshift ML | docs.aws.amazon.com | https://docs.aws.amazon.com/redshift/latest/dg/machine_learning.html |
+| S64 | AWS Quick (QuickSight user guide): dataset from Athena | docs.aws.amazon.com | https://docs.aws.amazon.com/quicksight/latest/user/create-a-data-set-athena.html |
+| S65 | AWS Prescriptive Guidance: recommended data layers | docs.aws.amazon.com | https://docs.aws.amazon.com/prescriptive-guidance/latest/defining-bucket-names-data-lakes/data-layer-definitions.html |
+| S66 | BigQuery: embeddings and vector search | cloud.google.com | https://cloud.google.com/bigquery/docs/vector-search-intro |
+| S67 | Looker: Google BigQuery connection | cloud.google.com | https://cloud.google.com/looker/docs/db-config-google-bigquery |
+| S68 | Google Cloud Lakehouse key concepts | docs.cloud.google.com | https://docs.cloud.google.com/lakehouse/docs/key-concepts |
+| S69 | Managed Service for Apache Spark: write to an Iceberg table | docs.cloud.google.com | https://docs.cloud.google.com/managed-spark/docs/tutorials/spark-to-iceberg |
+| S70 | Apache Iceberg: Spark writes | iceberg.apache.org | https://iceberg.apache.org/docs/latest/spark-writes/ |
+| S71 | Amazon S3 Tables overview | docs.aws.amazon.com | https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables.html |
+| S72 | Databricks row filters and column masks | docs.databricks.com | https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/ |
+
+Note on S65: fetching this page from the build machine returned an AWS error page; its content was read through a search index copy of the same official URL on 2026-12-09.
 
 ## Own repositories (method and single-node evidence, see [docs/evidence-and-gaps.md](docs/evidence-and-gaps.md))
 

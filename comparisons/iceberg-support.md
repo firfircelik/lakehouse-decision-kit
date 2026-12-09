@@ -1,31 +1,37 @@
 # Iceberg support check
 
-Read on 2026-12-09. This collects documentation claims. It is not a measurement, and nothing here was tested against a running system.
+First collected and then re-read in full on 2026-12-09 (phase 2a). This collects documentation claims. It is not a measurement, and nothing here was tested against a running system.
 
 Iceberg is the primary table format of the kit. The check asks: can each path expose and use Iceberg tables, and where are the write and governance limits?
 
 | Path | Documented Iceberg support | Source | Status |
 |---|---|---|---|
-| A: On-prem K8s | Trino supports Iceberg v1 and v2, v3 is experimental. Catalog options include REST. | [S9] | Sourced |
-| B: Fabric / OneLake | OneLake metadata virtualization exposes Iceberg tables as Delta, and Delta tables to Iceberg readers. The virtual Iceberg metadata generated for Delta gives read compatibility and does not support Iceberg catalog commits. | [S40], [S45] | Sourced. Write scope to verify |
-| C: Databricks (Unity Catalog) | Unity Catalog implements the Iceberg REST Catalog API. External clients can read and write managed Iceberg tables. Foreign Iceberg tables and Delta tables with Iceberg reads enabled are read-only. | [S42] | Sourced |
-| D: AWS native | The Glue Iceberg REST endpoint supports the operations in the Iceberg REST specification and reaches Iceberg tables on S3 and S3 Tables, Iceberg v1 and v2. Redshift can read and write Iceberg. | [S43], [S29] | Sourced |
-| E: GCP native | The lakehouse runtime catalog exposes an Iceberg REST catalog endpoint. Iceberg V2 is GA, V3 is preview, V1 is not supported. Managed tables through this endpoint do not support row and column level security (FGAC). Tables in the BigQuery catalog are exposed read-only to external engines. | [S44] | Sourced |
+| A: On-prem K8s | Trino supports Iceberg table spec v1 and v2, v3 is experimental. Catalog options include REST. Spark row-level writes such as `MERGE INTO` need the Iceberg Spark extensions. | [S9], [S70] | Verified 2026-12-09 |
+| B: Fabric / OneLake | Native Iceberg tables can be read and written through the OneLake Iceberg REST Catalog endpoint: the client writes files to OneLake and commits metadata through the catalog, with optimistic concurrency checks. Commits are not possible for table shortcuts or for the virtual Iceberg metadata generated for Delta tables, which is read-only for Iceberg clients. Iceberg namespaces map to one level (schemas). Delta to Iceberg conversion produces Iceberg V2 metadata, needs fewer than 5,000 source commits, and can take 5 seconds to 2 minutes per update. | [S45], [S40] | Verified 2026-12-09 |
+| C: Databricks (Unity Catalog) | Through the Unity Catalog Iceberg REST Catalog: managed Iceberg is read and write; foreign Iceberg, managed Delta and external Delta (with Iceberg reads enabled) are read-only. Foreign Iceberg tables are not refreshed automatically, and credential vending is not supported for them. Tables with row filters or column masks cannot be accessed through the Iceberg REST catalog, except reads from external engines through cross-engine ABAC. | [S42], [S72] | Verified 2026-12-09 |
+| D: AWS native | The Glue Iceberg REST endpoint supports the operations in the Apache Iceberg REST specification and both table spec v1 and v2, defaulting to v2. Redshift can read and write Iceberg tables. S3 Tables run maintenance such as compaction, snapshot management and unreferenced file removal. | [S43], [S29], [S71] | Verified 2026-12-09 |
+| E: GCP native | The Iceberg REST catalog endpoint of the Lakehouse runtime catalog supports Iceberg V2 (GA) and V3 (preview); V1 tables are not supported until upgraded. Tables managed through this endpoint do not support fine-grained access control (row and column level security). Open source engines can read and write these tables; BigQuery can read them, and write (preview) when BigQuery DML is enabled on the table. Separately, Iceberg managed tables created from BigQuery can be read by several engines, but only BigQuery can write them. | [S44], [S68], [S28] | Verified 2026-12-09 |
+
+## What changed after re-reading (2026-12-09)
+
+- **Fabric, correction.** Phase 1 could be read as "Fabric cannot commit Iceberg". That is too broad. Native Iceberg tables in OneLake are writable through the Iceberg REST Catalog endpoint [S45]. The no-commit limit applies to virtual Iceberg metadata on Delta tables and to shortcuts.
+- **GCP, rewording.** Phase 1 said "tables in the BigQuery catalog are exposed read-only to external engines". The current docs describe it per table type: Iceberg managed tables created from BigQuery are written only by BigQuery, while Iceberg tables in the Lakehouse runtime catalog are writable by open source engines [S68].
+- **Databricks, new limit.** Row filters and column masks block Iceberg REST catalog access, except reads through cross-engine ABAC [S72].
+- **Naming.** Google's docs now use "Lakehouse runtime catalog" and "Managed Service for Apache Spark" in the pages read [S68], [S69]. The kit uses those names alongside the older BigLake and Dataproc names.
 
 ## What stands out
 
 All five paths can reach Iceberg, but not at the same level:
 
-- Fabric can present Delta tables as Iceberg, but does not support Iceberg catalog commits on that virtual metadata [S45].
-- On Databricks, foreign Iceberg tables are read-only [S42].
-- On Google Cloud, managed tables through the Iceberg REST endpoint have no row or column level security [S44].
+- Fabric writes native Iceberg through its catalog, but Delta tables presented as Iceberg are read-only for Iceberg clients [S45].
+- On Databricks, only managed Iceberg is writable from outside, and governed tables (row filters, column masks) are closed to the Iceberg REST catalog apart from cross-engine ABAC reads [S42], [S72].
+- On Google Cloud, Iceberg tables managed through the REST endpoint have no row or column level security [S44].
 
-So "Iceberg works everywhere" is true only for reading in several cases. Write paths and governance differ per path, which is why they are checked cell by cell in D1 and D3.
+So "Iceberg works everywhere" holds for reading in most cases. Writing and governance differ per path, and fine-grained security and open Iceberg access pull against each other on at least two paths (C and E).
 
-## Open items
+## Still to verify
 
-- Delta support on paths D and E: to verify.
-- Fabric Iceberg write scope: to verify.
-- Whether documented policies are actually enforced in practice is not verified here.
+- Iceberg write behavior in practice on each path. Reason: no runs in this kit, documentation only.
+- Lake Formation fine-grained access on Iceberg across all AWS engines. Reason: only the Glue 5.0 note [S32] was read.
 
 Back to [README](../README.md). Sources: [../sources.md](../sources.md).
