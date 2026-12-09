@@ -19,7 +19,9 @@ Lakehouse platform choice is decided less by engine speed and more by the custom
 
 Speed matters, but for many customers the real difference between these paths may show up in operational load and total cost. That is a hypothesis. The kit tests it with parametric, customer-specific TCO scenarios and with a sourced capability comparison. It does not need any paid platform run.
 
-**Demo link (GitHub Pages), not live yet:** https://firfircelik.github.io/lakehouse-decision-kit/ (goes live once the Pages workflow is pushed)
+**Demo (GitHub Pages, published from the `gh-pages` branch):** https://firfircelik.github.io/lakehouse-decision-kit/
+
+Refresh the demo after changing `tool/`: run `python3 tool/build_data.py` and commit it if `tool/data.js` changed, then copy the contents of `tool/` to the root of the `gh-pages` branch, keep the empty `.nojekyll`, and push `gh-pages`.
 
 Demo: illustrative, documentation-based, not advice. Example inputs are fake.
 
@@ -114,7 +116,7 @@ A score backed only by V is shown separately in any report. Anything not yet che
 ## Delivery
 
 1. This repo (open, PRs welcome).
-2. A small client-side tool, built in [tool/](tool) and planned for firatcelik.tech/decision-kit. It runs in the browser, makes no network requests, stores no customer data, and takes all prices from your inputs. Deployed as a demo on GitHub Pages: https://firfircelik.github.io/lakehouse-decision-kit/ (deploys only `tool/` on push to main, see `.github/workflows/pages.yml`).
+2. A small client-side tool, built in [tool/](tool) and planned for firatcelik.tech/decision-kit. It runs in the browser, makes no network requests, stores no customer data, and takes all prices from your inputs. Published as a demo on GitHub Pages from the `gh-pages` branch: https://firfircelik.github.io/lakehouse-decision-kit/.
 3. A 2 hour customer workshop format in [workshop/](workshop) that uses the same questions, scorecard and calculator.
 
 Productizing this beyond that is deliberately postponed.

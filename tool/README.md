@@ -23,4 +23,4 @@ Run locally by opening `tool/index.html` in a browser (no server needed). It is 
 
 GitHub Pages demo: https://firfircelik.github.io/lakehouse-decision-kit/
 
-`.github/workflows/pages.yml` uploads only this folder on every push to main. It rebuilds `data.js` from `scoring/scorecard.csv`, `tco/parameters.yaml` and the example inputs, and fails if the committed `data.js` is out of date.
+The demo is published from the `gh-pages` branch, which holds the contents of this folder at its root plus an empty `.nojekyll`. It does not update automatically: after changing this folder, run `python3 tool/build_data.py`, copy the contents of `tool/` to the root of `gh-pages`, and push `gh-pages`.
