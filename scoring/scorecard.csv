@@ -1,31 +1,31 @@
-path_id,path,criterion_id,criterion,proposed_weight,veto,score_1_to_5,evidence_tag,source,note
-A,On-prem K8s open lakehouse,cost_tco_sustainability,Cost (TCO) and sustainability,25,budget ceiling exceeded,TBD,TBD,TBD,unscored; weights are proposals
-A,On-prem K8s open lakehouse,governance_security,Governance and security,20,mandatory data residency not met,TBD,TBD,TBD,unscored; weights are proposals
-A,On-prem K8s open lakehouse,operations_team,Operational load and team skills,15,,TBD,TBD,TBD,unscored; weights are proposals
-A,On-prem K8s open lakehouse,lockin_exit,Lock-in and exit cost,15,,TBD,TBD,TBD,unscored; weights are proposals
-A,On-prem K8s open lakehouse,ai_readiness,AI readiness,15,,TBD,TBD,TBD,unscored; weights are proposals
-A,On-prem K8s open lakehouse,performance,Performance,10,,TBD,TBD,TBD,unscored; weights are proposals
-B,Microsoft Fabric,cost_tco_sustainability,Cost (TCO) and sustainability,25,budget ceiling exceeded,TBD,TBD,TBD,unscored; weights are proposals
-B,Microsoft Fabric,governance_security,Governance and security,20,mandatory data residency not met,TBD,TBD,TBD,unscored; weights are proposals
-B,Microsoft Fabric,operations_team,Operational load and team skills,15,,TBD,TBD,TBD,unscored; weights are proposals
-B,Microsoft Fabric,lockin_exit,Lock-in and exit cost,15,,TBD,TBD,TBD,unscored; weights are proposals
-B,Microsoft Fabric,ai_readiness,AI readiness,15,,TBD,TBD,TBD,unscored; weights are proposals
-B,Microsoft Fabric,performance,Performance,10,,TBD,TBD,TBD,unscored; weights are proposals
-C,Databricks,cost_tco_sustainability,Cost (TCO) and sustainability,25,budget ceiling exceeded,TBD,TBD,TBD,unscored; weights are proposals
-C,Databricks,governance_security,Governance and security,20,mandatory data residency not met,TBD,TBD,TBD,unscored; weights are proposals
-C,Databricks,operations_team,Operational load and team skills,15,,TBD,TBD,TBD,unscored; weights are proposals
-C,Databricks,lockin_exit,Lock-in and exit cost,15,,TBD,TBD,TBD,unscored; weights are proposals
-C,Databricks,ai_readiness,AI readiness,15,,TBD,TBD,TBD,unscored; weights are proposals
-C,Databricks,performance,Performance,10,,TBD,TBD,TBD,unscored; weights are proposals
-D,AWS native,cost_tco_sustainability,Cost (TCO) and sustainability,25,budget ceiling exceeded,TBD,TBD,TBD,unscored; weights are proposals
-D,AWS native,governance_security,Governance and security,20,mandatory data residency not met,TBD,TBD,TBD,unscored; weights are proposals
-D,AWS native,operations_team,Operational load and team skills,15,,TBD,TBD,TBD,unscored; weights are proposals
-D,AWS native,lockin_exit,Lock-in and exit cost,15,,TBD,TBD,TBD,unscored; weights are proposals
-D,AWS native,ai_readiness,AI readiness,15,,TBD,TBD,TBD,unscored; weights are proposals
-D,AWS native,performance,Performance,10,,TBD,TBD,TBD,unscored; weights are proposals
-E,GCP native,cost_tco_sustainability,Cost (TCO) and sustainability,25,budget ceiling exceeded,TBD,TBD,TBD,unscored; weights are proposals
-E,GCP native,governance_security,Governance and security,20,mandatory data residency not met,TBD,TBD,TBD,unscored; weights are proposals
-E,GCP native,operations_team,Operational load and team skills,15,,TBD,TBD,TBD,unscored; weights are proposals
-E,GCP native,lockin_exit,Lock-in and exit cost,15,,TBD,TBD,TBD,unscored; weights are proposals
-E,GCP native,ai_readiness,AI readiness,15,,TBD,TBD,TBD,unscored; weights are proposals
-E,GCP native,performance,Performance,10,,TBD,TBD,TBD,unscored; weights are proposals
+path_id,path,criterion_id,criterion,proposed_weight,veto,score_1_to_5,evidence_tag,evidence_sources,basis,note
+A,On-prem K8s open lakehouse,cost_tco_sustainability,Cost (TCO) and sustainability,25,budget ceiling exceeded,TBD,TBD,,,TBD: needs customer inputs and a calculator run
+A,On-prem K8s open lakehouse,governance_security,Governance and security,20,mandatory data residency not met,TBD,TBD,,,TBD: policy engine is the customer's choice on this path
+A,On-prem K8s open lakehouse,operations_team,Operational load and team skills,15,,TBD,TBD,,,TBD: depends on the customer's team
+A,On-prem K8s open lakehouse,lockin_exit,Lock-in and exit cost,15,,5,K,S9;S11;S38,documented capability,"Iceberg on Ceph RGW (S3 API) in customer hardware, open catalog options in Trino. Pipeline and policy portability not covered (D4). Read 2026-12-09."
+A,On-prem K8s open lakehouse,ai_readiness,AI readiness,15,,TBD,TBD,,,TBD: components are the customer's choice on this path
+A,On-prem K8s open lakehouse,performance,Performance,10,,TBD,TBD,,,TBD: no measurement across paths; not scored from docs
+B,Microsoft Fabric,cost_tco_sustainability,Cost (TCO) and sustainability,25,budget ceiling exceeded,TBD,TBD,,,TBD: needs customer inputs and a calculator run
+B,Microsoft Fabric,governance_security,Governance and security,20,mandatory data residency not met,4,K,S2,documented capability,"Row and column security roles applied in SQL, Spark and Power BI, plus sensitivity labels and DLP. Lineage and audit not in the sources read, so not 5. Read 2026-12-09."
+B,Microsoft Fabric,operations_team,Operational load and team skills,15,,TBD,TBD,,,TBD: depends on the customer's team
+B,Microsoft Fabric,lockin_exit,Lock-in and exit cost,15,,4,K,S2;S40;S45,documented capability,Native Iceberg read and write through OneLake IRC; Delta exposed as Iceberg is read-only; shortcuts cannot be committed. OneLake is ADLS Gen2 API compatible. Read 2026-12-09.
+B,Microsoft Fabric,ai_readiness,AI readiness,15,,3,K,S4;S48,documented capability,"AI functions, Data agent and Copilot documented (paid F2+ for Copilot; not on trial). Vector search not read. Read 2026-12-09."
+B,Microsoft Fabric,performance,Performance,10,,TBD,TBD,,,TBD: no measurement across paths; not scored from docs
+C,Databricks,cost_tco_sustainability,Cost (TCO) and sustainability,25,budget ceiling exceeded,TBD,TBD,,,TBD: needs customer inputs and a calculator run
+C,Databricks,governance_security,Governance and security,20,mandatory data residency not met,4,K,S6;S72,documented capability,"Access control, audit and lineage in Unity Catalog; row filters and column masks incl. ABAC. Documented gap: governed tables closed to the Iceberg REST catalog except cross-engine ABAC reads. Read 2026-12-09."
+C,Databricks,operations_team,Operational load and team skills,15,,TBD,TBD,,,TBD: depends on the customer's team
+C,Databricks,lockin_exit,Lock-in and exit cost,15,,4,K,S42;S53;S54,documented capability,"Managed Iceberg read and write via Unity Catalog IRC; foreign Iceberg and Delta-as-Iceberg read-only. Storage in customer external locations, or Databricks default storage on serverless. Read 2026-12-09."
+C,Databricks,ai_readiness,AI readiness,15,,5,K,S5;S60,documented capability,"AI Search (vector) integrated with platform governance; Model Serving, Agent Bricks and AI Functions listed. Read 2026-12-09."
+C,Databricks,performance,Performance,10,,TBD,TBD,,,TBD: no measurement across paths; not scored from docs
+D,AWS native,cost_tco_sustainability,Cost (TCO) and sustainability,25,budget ceiling exceeded,TBD,TBD,,,TBD: needs customer inputs and a calculator run
+D,AWS native,governance_security,Governance and security,20,mandatory data residency not met,3,K,S31;S32,documented capability,"Lake Formation row, column and cell filters, reads only; Glue 5.0+ fine-grained access only for Hive and Iceberg. Cross-engine coverage and lineage not read. Read 2026-12-09."
+D,AWS native,operations_team,Operational load and team skills,15,,TBD,TBD,,,TBD: depends on the customer's team
+D,AWS native,lockin_exit,Lock-in and exit cost,15,,5,K,S29;S43,documented capability,"Iceberg in customer S3; Glue IRC implements the Iceberg REST spec, v1 and v2; Redshift reads and writes Iceberg. No documented write restriction found. Service-specific objects not covered (D4). Read 2026-12-09."
+D,AWS native,ai_readiness,AI readiness,15,,3,K,S63,documented capability,Redshift ML with SageMaker AI documented. Vector search not read. Read 2026-12-09.
+D,AWS native,performance,Performance,10,,TBD,TBD,,,TBD: no measurement across paths; not scored from docs
+E,GCP native,cost_tco_sustainability,Cost (TCO) and sustainability,25,budget ceiling exceeded,TBD,TBD,,,TBD: needs customer inputs and a calculator run
+E,GCP native,governance_security,Governance and security,20,mandatory data residency not met,4,K,S33;S34;S35;S44,documented capability,"BigQuery row and column security with masking, lineage in Knowledge Catalog. Documented gap: Iceberg REST managed tables have no row or column security. Read 2026-12-09."
+E,GCP native,operations_team,Operational load and team skills,15,,TBD,TBD,,,TBD: depends on the customer's team
+E,GCP native,lockin_exit,Lock-in and exit cost,15,,4,K,S28;S44;S68,documented capability,"Iceberg in customer bucket; open engines write catalog tables, but BigQuery-created Iceberg managed tables are BigQuery-write-only; V1 unsupported. Read 2026-12-09."
+E,GCP native,ai_readiness,AI readiness,15,,4,K,S22;S66,documented capability,"BigQuery vector search and vector indexes, AI indexes in preview; BigQuery ML. Agent tooling not read. Read 2026-12-09."
+E,GCP native,performance,Performance,10,,TBD,TBD,,,TBD: no measurement across paths; not scored from docs
