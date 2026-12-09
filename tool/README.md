@@ -18,3 +18,9 @@ Run locally by opening `tool/index.html` in a browser (no server needed). It is 
 | data.js | Generated data |
 | build_data.py | Generates data.js |
 | parity_cli.js | Node helper used by the parity test |
+
+## Demo deployment
+
+GitHub Pages demo: https://firfircelik.github.io/lakehouse-decision-kit/
+
+`.github/workflows/pages.yml` uploads only this folder on every push to main. It rebuilds `data.js` from `scoring/scorecard.csv`, `tco/parameters.yaml` and the example inputs, and fails if the committed `data.js` is out of date.

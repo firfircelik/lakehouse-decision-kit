@@ -12,7 +12,8 @@
  table{border-collapse:collapse;width:100%;font-size:.9rem} th,td{border:1px solid #ddd;padding:.3rem .45rem;text-align:left;vertical-align:top}
  th{background:#f4f6f8} td.num{text-align:right;font-variant-numeric:tabular-nums}
  .note{background:#fff8e1;border:1px solid #f0d36b;padding:.6rem;border-radius:4px}
- .err{color:#b00020;white-space:pre-wrap} .ok{color:#1b7f3b}
+ .err{color:#b00020;white-space:pre-wrap} .demo{background:#eef2ff;border:2px solid #4a5bd1;padding:.6rem;border-radius:4px;font-size:1.05rem}
+ .ok{color:#1b7f3b}
  .tag{display:inline-block;padding:0 .35rem;border-radius:3px;font-size:.8rem;background:#e7eef7;margin-right:.2rem}
  .tbd{color:#888} textarea{width:100%;height:18rem;font-family:ui-monospace,monospace;font-size:.8rem}
  input[type=number]{width:5rem} button{margin:.2rem .3rem .2rem 0}
@@ -20,10 +21,11 @@
 </head>
 <body>
 <h1>Lakehouse decision kit</h1>
+<p class="demo"><strong>Demo: illustrative, documentation-based, not advice. Example inputs are fake.</strong></p>
 <p class="note"><strong>How to read this.</strong> Scores are <em>documented capability</em> from vendor documentation (tag K), not measurements.
 TBD cells are not counted, so compare paths only together with their weight coverage.
 TCO output is an example calculation from <em>your</em> inputs, not a quote. Everything runs in this page: no backend, no tracking, no network requests.
-Source repo: <code>github.com/firfircelik/lakehouse-decision-kit</code>.</p>
+Source repo: <a href="https://github.com/firfircelik/lakehouse-decision-kit">github.com/firfircelik/lakehouse-decision-kit</a>.</p>
 
 <h2>1. Weights</h2>
 <p>Proposed weights from <code>docs/criteria.md</code>. Change them with a written reason. The sum must be 100.</p>
