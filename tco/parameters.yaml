@@ -1,0 +1,161 @@
+# Parameters for the example TCO scenarios.
+# Everything here is hypothetical or symbolic. No value below is a quote,
+# an offer or a measurement. Empty or symbolic means "the customer fills it in".
+# All sources were read on 2026-12-09.
+
+meta:
+  status: phase 1, work in progress
+  read_date: 2026-12-09
+  paths:
+    A: On-prem K8s open lakehouse
+    B: Microsoft Fabric
+    C: Databricks
+    D: AWS native
+    E: GCP native
+
+scenarios:
+  small:
+    data_volume_tb: V_small            # example, hypothetical, no number
+    yearly_growth: g_small
+    bi_users: U_small
+    workloads: batch ETL heavy         # qualitative example
+    on_prem_constraint: none, cloud acceptable   # qualitative example
+    microsoft_licensing: L_small
+    cloud_commitment: K_small          # Azure, AWS, GCP
+    sovereignty_constraint: none       # qualitative example
+    ops_team_fte: F_small
+    paths_covered: [A, B, C, D, E]
+  medium:
+    data_volume_tb: V_medium
+    yearly_growth: g_medium
+    bi_users: U_medium
+    workloads: batch ETL and BI        # qualitative example
+    on_prem_constraint: partial, regulation unclear   # qualitative example
+    microsoft_licensing: L_medium
+    cloud_commitment: K_medium
+    sovereignty_constraint: partial    # qualitative example
+    ops_team_fte: F_medium
+    paths_covered: [A, B, C, D, E]
+  large:
+    data_volume_tb: V_large
+    yearly_growth: g_large
+    bi_users: U_large
+    workloads: batch ETL, BI and streaming   # qualitative example
+    on_prem_constraint: mandatory data residency possible   # parameter
+    microsoft_licensing: L_large
+    cloud_commitment: K_large
+    sovereignty_constraint: in-country residency possible   # parameter
+    ops_team_fte: F_large
+    paths_covered: [A, B, C, D, E]        # veto applies if residency is mandatory
+
+# Shared inputs. Empty means the customer provides them.
+shared_inputs:
+  loaded_fte_cost_per_year:
+  discount_rate_r:
+  horizon_years_T:
+  energy_tariff_per_kwh:
+  pue:
+  carbon_intensity_gco2_per_kwh:
+
+# Price units. "amount" stays empty unless the source page showed a public
+# list price. Read the linked page for the current figure before use.
+price_units:
+  - item: Fabric compute
+    unit: "Capacity Unit (CU), CU-hour. Pay-as-you-go and reservation, SKU F2 to F8192"
+    source: https://azure.microsoft.com/en-us/pricing/details/microsoft-fabric/
+    read: 2026-12-09
+    amount:   # no amount visible on the page when read
+  - item: Fabric Spark and on-demand
+    unit: "Regional PAYG CU-hour rate, reservation discount does not apply"
+    source: https://azure.microsoft.com/en-us/pricing/details/microsoft-fabric/
+    read: 2026-12-09
+    amount:
+  - item: OneLake storage
+    unit: "GB-month, hot/cool/cold tiers"
+    source: https://azure.microsoft.com/en-us/pricing/details/microsoft-fabric/
+    read: 2026-12-09
+    amount:
+  - item: Fabric networking
+    unit: "Network billing is written as 'coming soon'"
+    source: https://azure.microsoft.com/en-us/pricing/details/microsoft-fabric/
+    read: 2026-12-09
+    amount:
+  - item: Power BI Pro or PPU
+    unit: "Per user. Needed for viewing below F64"
+    source:
+      - https://learn.microsoft.com/en-us/fabric/enterprise/licenses
+      - https://azure.microsoft.com/en-us/pricing/details/microsoft-fabric/
+    read: 2026-12-09
+    amount:
+  - item: Databricks compute
+    unit: "DBU. Data Engineering list price starts at 0.15 USD/DBU, varies by workload"
+    source: https://www.databricks.com/product/pricing
+    read: 2026-12-09
+    amount: "from 0.15 USD per DBU (Data Engineering, list price, 2026-12-09)"
+  - item: Databricks classic compute
+    unit: "DBU plus the cloud VM charge, from the cloud provider's price page"
+    source:
+      - https://www.databricks.com/product/pricing
+      - https://learn.microsoft.com/en-us/azure/databricks/getting-started/concepts
+    read: 2026-12-09
+    amount:
+  - item: On-prem hardware and energy
+    unit: "Hardware cost, kWh, tariff"
+    source: customer
+    amount:
+  - item: Operations
+    unit: "FTE ratio, loaded FTE cost"
+    source: customer
+    amount:
+  - item: AWS S3 storage
+    unit: "GB-month (binary GB) by storage class. Requests, data retrieval and transfer are separate items"
+    source: https://aws.amazon.com/s3/pricing/
+    read: 2026-12-09
+    amount:
+  - item: AWS S3 Tables
+    unit: "Storage, object monitoring and compaction items. Compaction adds a charge"
+    source:
+      - https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html
+      - https://aws.amazon.com/s3/pricing/
+    read: 2026-12-09
+    amount:
+  - item: AWS Athena
+    unit: "Engine v3: per TB scanned, or capacity reservation (DPU-hour). Spark notebook: DPU-hour"
+    source: https://aws.amazon.com/athena/pricing/
+    read: 2026-12-09
+    amount:
+  - item: AWS EMR
+    unit: "Per second, 1 minute minimum. On EC2 the EMR charge is added to EC2 and EBS. Serverless: vCPU-hour and GB-hour"
+    source: https://aws.amazon.com/emr/pricing/
+    read: 2026-12-09
+    amount:
+  - item: AWS Redshift
+    unit: "Provisioned (hourly) or serverless (RPU-hour, 60 second minimum)"
+    source: https://aws.amazon.com/redshift/pricing/
+    read: 2026-12-09
+    amount:
+  - item: AWS Glue Data Catalog
+    unit: "Per catalog object and per request"
+    source: https://aws.amazon.com/glue/pricing/
+    read: 2026-12-09
+    amount:
+  - item: GCP BigQuery compute
+    unit: "On-demand: per TiB processed (first 1 TiB per month free). Capacity: slot-hour, editions and slot commitment"
+    source: https://cloud.google.com/bigquery/pricing
+    read: 2026-12-09
+    amount:
+  - item: GCP BigQuery storage
+    unit: "GB-month, active and long-term storage"
+    source: https://cloud.google.com/bigquery/pricing
+    read: 2026-12-09
+    amount:
+  - item: GCP Cloud Storage
+    unit: "GB-month, by storage class and location type"
+    source: https://cloud.google.com/storage/pricing
+    read: 2026-12-09
+    amount:
+  - item: GCP Serverless for Apache Spark
+    unit: "DCU-hour, per second, 1 minute minimum"
+    source: https://cloud.google.com/dataproc-serverless/pricing
+    read: 2026-12-09
+    amount:

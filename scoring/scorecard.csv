@@ -1,0 +1,31 @@
+path_id,path,criterion_id,criterion,proposed_weight,veto,score_1_to_5,evidence_tag,source,note
+A,On-prem K8s open lakehouse,cost_tco_sustainability,Cost (TCO) and sustainability,25,budget ceiling exceeded,TBD,TBD,TBD,unscored; weights are proposals
+A,On-prem K8s open lakehouse,governance_security,Governance and security,20,mandatory data residency not met,TBD,TBD,TBD,unscored; weights are proposals
+A,On-prem K8s open lakehouse,operations_team,Operational load and team skills,15,,TBD,TBD,TBD,unscored; weights are proposals
+A,On-prem K8s open lakehouse,lockin_exit,Lock-in and exit cost,15,,TBD,TBD,TBD,unscored; weights are proposals
+A,On-prem K8s open lakehouse,ai_readiness,AI readiness,15,,TBD,TBD,TBD,unscored; weights are proposals
+A,On-prem K8s open lakehouse,performance,Performance,10,,TBD,TBD,TBD,unscored; weights are proposals
+B,Microsoft Fabric,cost_tco_sustainability,Cost (TCO) and sustainability,25,budget ceiling exceeded,TBD,TBD,TBD,unscored; weights are proposals
+B,Microsoft Fabric,governance_security,Governance and security,20,mandatory data residency not met,TBD,TBD,TBD,unscored; weights are proposals
+B,Microsoft Fabric,operations_team,Operational load and team skills,15,,TBD,TBD,TBD,unscored; weights are proposals
+B,Microsoft Fabric,lockin_exit,Lock-in and exit cost,15,,TBD,TBD,TBD,unscored; weights are proposals
+B,Microsoft Fabric,ai_readiness,AI readiness,15,,TBD,TBD,TBD,unscored; weights are proposals
+B,Microsoft Fabric,performance,Performance,10,,TBD,TBD,TBD,unscored; weights are proposals
+C,Databricks,cost_tco_sustainability,Cost (TCO) and sustainability,25,budget ceiling exceeded,TBD,TBD,TBD,unscored; weights are proposals
+C,Databricks,governance_security,Governance and security,20,mandatory data residency not met,TBD,TBD,TBD,unscored; weights are proposals
+C,Databricks,operations_team,Operational load and team skills,15,,TBD,TBD,TBD,unscored; weights are proposals
+C,Databricks,lockin_exit,Lock-in and exit cost,15,,TBD,TBD,TBD,unscored; weights are proposals
+C,Databricks,ai_readiness,AI readiness,15,,TBD,TBD,TBD,unscored; weights are proposals
+C,Databricks,performance,Performance,10,,TBD,TBD,TBD,unscored; weights are proposals
+D,AWS native,cost_tco_sustainability,Cost (TCO) and sustainability,25,budget ceiling exceeded,TBD,TBD,TBD,unscored; weights are proposals
+D,AWS native,governance_security,Governance and security,20,mandatory data residency not met,TBD,TBD,TBD,unscored; weights are proposals
+D,AWS native,operations_team,Operational load and team skills,15,,TBD,TBD,TBD,unscored; weights are proposals
+D,AWS native,lockin_exit,Lock-in and exit cost,15,,TBD,TBD,TBD,unscored; weights are proposals
+D,AWS native,ai_readiness,AI readiness,15,,TBD,TBD,TBD,unscored; weights are proposals
+D,AWS native,performance,Performance,10,,TBD,TBD,TBD,unscored; weights are proposals
+E,GCP native,cost_tco_sustainability,Cost (TCO) and sustainability,25,budget ceiling exceeded,TBD,TBD,TBD,unscored; weights are proposals
+E,GCP native,governance_security,Governance and security,20,mandatory data residency not met,TBD,TBD,TBD,unscored; weights are proposals
+E,GCP native,operations_team,Operational load and team skills,15,,TBD,TBD,TBD,unscored; weights are proposals
+E,GCP native,lockin_exit,Lock-in and exit cost,15,,TBD,TBD,TBD,unscored; weights are proposals
+E,GCP native,ai_readiness,AI readiness,15,,TBD,TBD,TBD,unscored; weights are proposals
+E,GCP native,performance,Performance,10,,TBD,TBD,TBD,unscored; weights are proposals
